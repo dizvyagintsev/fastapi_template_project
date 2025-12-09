@@ -1,36 +1,30 @@
-# Use a slim Python image for a smaller final image size.
-FROM python:3.13-slim as base
+FROM python:3.14.2-slim
 
-# Install uv, a fast Python package installer.
-RUN pip install uv
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_NO_CACHE_DIR=1
 
-# Set the working directory in the container.
 WORKDIR /app
 
+# Install uv (fast package manager)
+RUN pip install --no-cache-dir uv
 
-# --- Builder Stage ---
-# This stage installs dependencies.
-FROM base as builder
-
-# Copy dependency definitions.
+# Copy dependency definitions and install into a project-local venv (.venv/)
 COPY pyproject.toml uv.lock* ./
+RUN uv sync --frozen --no-cache
 
-# Install dependencies using uv.
-# Leverage a cache mount to speed up subsequent builds in CI.
-RUN --mount=type=cache,target=/root/.cache/uv uv pip sync
+# Add app code
+COPY app app
 
-# --- Final Stage ---
-# This stage creates the final, smaller image.
-FROM base
+# Create non-root user and give it ownership
+RUN groupadd --system app && useradd --system --create-home --gid app app \
+ && chown -R app:app /app
+USER app
 
-# Copy the installed dependencies from the builder stage.
-COPY --from=builder /app/.venv ./.venv
+# Use the venv created by uv
+ENV PATH="/app/.venv/bin:${PATH}"
 
-# Set the PATH to include the virtual environment's bin directory.
-ENV PATH="/app/.venv/bin:$PATH"
-
-# Copy the application source code.
-COPY ./app ./app
-
-# Expose the port the app runs on.
 EXPOSE 8000
+
+# Run via FastAPI CLI (uses uvicorn under the hood)
+CMD ["fastapi", "run", "app/main.py", "--host", "0.0.0.0", "--port", "8000"]
