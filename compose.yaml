@@ -1,4 +1,21 @@
 services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: app_db
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+    ports:
+        - "5432:5432" # TODO: Remove in production, for local development only
+
+  migrations:
+    build: .
+    depends_on:
+      - db
+    command: [ "alembic", "upgrade", "head" ]
+    environment:
+      DATABASE_URL: postgresql+asyncpg://app:app@db:5432/app_db
+
   server:
     build:
       context: .
@@ -6,4 +23,4 @@ services:
       - "8000:8000"
     # Command to run the application in production mode using the FastAPI CLI.
     # FastAPI will automatically find the 'app' instance in 'app/main.py'.
-    command: ["fastapi", "run", "--host", "0.0.0.0", "--port", "8000"]
+    command: ["fastapi", "run", "app/main.py", "--host", "0.0.0.0", "--port", "8000"]
