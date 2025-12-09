@@ -1,4 +1,3 @@
-import os
 from datetime import datetime
 from typing import AsyncGenerator
 
@@ -10,17 +9,9 @@ from sqlalchemy.ext.asyncio import (
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
-POSTGRES_USER = os.getenv("POSTGRES_USER", "postgres")
-POSTGRES_PASSWORD = os.getenv("POSTGRES_PASSWORD", "postgres")
-POSTGRES_SERVER = os.getenv("POSTGRES_SERVER", "db")
-POSTGRES_DB = os.getenv("POSTGRES_DB", "app")
+from app.core.settings import settings
 
-DATABASE_URL = (
-    f"postgresql+asyncpg://{POSTGRES_USER}:{POSTGRES_PASSWORD}@"
-    f"{POSTGRES_SERVER}/{POSTGRES_DB}"
-)
-
-engine = create_async_engine(DATABASE_URL, pool_size=20, max_overflow=10)
+engine = create_async_engine(settings.database_url, pool_size=20, max_overflow=10)
 
 AsyncSessionFactory = async_sessionmaker(
     bind=engine,
