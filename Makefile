@@ -1,4 +1,4 @@
 .PHONY: run
 
 run: ## Run the service using Docker
-	docker compose up
+	docker compose up --build
