@@ -10,6 +10,9 @@ class Settings(BaseSettings):
     POSTGRES_SERVER: str = "db"
     POSTGRES_DB: str = "app"
 
+    DB_POOL_SIZE: int = 20
+    DB_MAX_OVERFLOW: int = 10
+
     @property
     def database_url(self) -> str:
         """Construct database URL for SQLAlchemy."""
