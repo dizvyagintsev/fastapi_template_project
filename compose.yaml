@@ -21,6 +21,8 @@ services:
       context: .
     ports:
       - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+asyncpg://app:app@db:5432/app_db
     # Command to run the application in production mode using the FastAPI CLI.
     # FastAPI will automatically find the 'app' instance in 'app/main.py'.
     command: ["fastapi", "run", "app/main.py", "--host", "0.0.0.0", "--port", "8000"]
