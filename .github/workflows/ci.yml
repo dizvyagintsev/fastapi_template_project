@@ -40,7 +40,7 @@ jobs:
         run: echo "$HOME/.cargo/bin" >> $GITHUB_PATH
 
       - name: Install dependencies
-        run: uv sync --system-site-packages requirements.txt
+        run: make install
 
       - name: Check formatting
         run: make check_format
@@ -50,6 +50,11 @@ jobs:
 
       - name: Run unit tests
         run: make test_unit
+
+      - name: Apply database migrations
+        env:
+          DATABASE_URL: "postgresql+asyncpg://postgres:postgres@localhost:5432/app"
+        run: alembic upgrade head
 
       - name: Run integration tests
         env:
