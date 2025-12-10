@@ -1,4 +1,4 @@
-.PHONY: run migrate migrate-autogenerate format lint check_format unit_tests
+.PHONY: run migrate migrate-autogenerate install format lint check_format test_unit test_integration test_integration_docker
 
 run: ## Run the service using Docker
 	docker compose up --build
@@ -11,6 +11,9 @@ migrate-autogenerate: ## Autogenerate a new migration file. Use: make migrate-au
 	  -v $$(pwd)/alembic:/app/alembic \
 	  migrations alembic revision --autogenerate -m "$(m)"
 
+install: ## Install dependencies
+	uv pip install -r requirements.txt
+
 format: ## Format the code
 	uv run ruff format .
 
@@ -20,10 +23,13 @@ lint: ## Lint the code
 check_format: ## Check code formatting
 	uv run ruff format --check .
 
-unit_tests: ## Run unit tests
+test_unit: ## Run unit tests
 	uv run pytest app/tests/unit
 
-integration_tests: ## Run integration tests in an isolated Docker environment
+test_integration: ## Run integration tests
+	uv run pytest app/tests/integration
+
+test_integration_docker: ## Run integration tests in an isolated Docker environment
 	docker compose -p integration-tests down -v || true
 	docker compose -p integration-tests run --build --rm server pytest app/tests/integration
 	docker compose -p integration-tests down -v
