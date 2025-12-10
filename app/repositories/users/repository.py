@@ -1,5 +1,7 @@
+from fastapi import Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.db import get_session
 from app.repositories.users.models import User
 from app.schemas import users
 
@@ -20,3 +22,9 @@ class UsersRepository:
         await self.session.commit()
         await self.session.refresh(user)
         return users.UserRead.model_validate(user)
+
+
+def get_user_repository(
+    session: AsyncSession = Depends(get_session),
+) -> UsersRepository:
+    return UsersRepository(session)
