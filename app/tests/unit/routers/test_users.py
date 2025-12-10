@@ -20,7 +20,6 @@ def mock_users_service() -> AsyncMock:
 
 
 @pytest.fixture
-@pytest.mark.asyncio
 async def client(mock_users_service: AsyncMock) -> AsyncClient:
     """Fixture for an async test client with mocked user service."""
     app.dependency_overrides[get_user_service] = lambda: mock_users_service
@@ -29,10 +28,10 @@ async def client(mock_users_service: AsyncMock) -> AsyncClient:
     app.dependency_overrides.clear()
 
 
-@pytest.mark.asyncio
 class TestUsersRouter:
     """Test suite for the users router."""
 
+    @pytest.mark.asyncio
     async def test_create_user(
         self, client: AsyncClient, mock_users_service: AsyncMock
     ):
@@ -54,6 +53,7 @@ class TestUsersRouter:
         assert call_arg.email == user_data["email"]
         assert call_arg.password == user_data["password"]
 
+    @pytest.mark.asyncio
     async def test_get_user_found(
         self, client: AsyncClient, mock_users_service: AsyncMock
     ):
@@ -70,6 +70,7 @@ class TestUsersRouter:
         assert response.json() == expected_user.model_dump()
         mock_users_service.get_user.assert_awaited_once_with(user_id)
 
+    @pytest.mark.asyncio
     async def test_get_user_not_found(
         self, client: AsyncClient, mock_users_service: AsyncMock
     ):
