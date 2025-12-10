@@ -20,6 +20,7 @@ def mock_users_service() -> AsyncMock:
 
 
 @pytest.fixture
+@pytest.mark.asyncio
 async def client(mock_users_service: AsyncMock) -> AsyncClient:
     """Fixture for an async test client with mocked user service."""
     app.dependency_overrides[get_user_service] = lambda: mock_users_service
