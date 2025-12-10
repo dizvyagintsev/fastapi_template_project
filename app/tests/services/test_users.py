@@ -1,3 +1,8 @@
+import os
+
+# Set a dummy DATABASE_URL to satisfy settings validation during test collection.
+os.environ["DATABASE_URL"] = "postgresql+asyncpg://test:test@localhost/testdb"
+
 import pytest
 from unittest.mock import AsyncMock
 
