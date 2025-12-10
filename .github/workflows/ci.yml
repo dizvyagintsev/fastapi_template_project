@@ -40,7 +40,7 @@ jobs:
         run: echo "$HOME/.cargo/bin" >> $GITHUB_PATH
 
       - name: Install dependencies
-        run: make install
+        run: uv sync --system-site-packages requirements.txt
 
       - name: Check formatting
         run: make check_format
