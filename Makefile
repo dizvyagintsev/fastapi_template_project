@@ -12,10 +12,10 @@ migrate-autogenerate: ## Autogenerate a new migration file. Use: make migrate-au
 	  migrations alembic revision --autogenerate -m "$(m)"
 
 format: ## Format the code
-    uv run ruff format .
+	uv run ruff format .
 
 lint: ## Lint the code
-    uv run ruff check .
+	uv run ruff check .
 
 check_format: ## Check code formatting
-    uv run ruff format --check .
+	uv run ruff format --check .
