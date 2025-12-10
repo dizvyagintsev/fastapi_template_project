@@ -17,8 +17,7 @@ services:
       DATABASE_URL: postgresql+asyncpg://app:app@db:5432/app_db
 
   server:
-    build:
-      context: .
+    build: .
     depends_on:
      migrations:
        condition: service_completed_successfully

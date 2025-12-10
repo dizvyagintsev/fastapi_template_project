@@ -9,9 +9,11 @@ WORKDIR /app
 RUN pip install --no-cache-dir uv
 
 COPY pyproject.toml uv.lock* ./
-RUN uv sync --frozen --no-cache
+RUN uv sync --frozen --no-cache --no-dev
 
 COPY app app
+COPY alembic alembic
+COPY alembic.ini .
 
 RUN groupadd --system app && useradd --system --create-home --gid app app \
  && chown -R app:app /app
