@@ -27,7 +27,7 @@ class TestUsersService:
         """Test getting a user that exists."""
         user_id = 1
         expected_user = user_schemas.UserRead(
-            id=user_id, email="test@example.com", is_active=True
+            id=user_id, name="Denis",
         )
         mock_users_repo.get_user_by_id.return_value = expected_user
 
@@ -53,10 +53,10 @@ class TestUsersService:
     ):
         """Test creating a new user."""
         user_data = user_schemas.UserCreate(
-            email="new@example.com", password="password"
+            name="Denis",
         )
         created_user = user_schemas.UserRead(
-            id=1, email="new@example.com", is_active=True
+            id=1, name="Denis",
         )
         mock_users_repo.add_user.return_value = created_user
 
