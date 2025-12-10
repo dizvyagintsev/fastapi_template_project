@@ -1,12 +1,12 @@
-from pydantic import BaseModel, ConfigDict, EmailStr
+from pydantic import BaseModel, ConfigDict
 
 
 class UserBase(BaseModel):
-    email: EmailStr
+    name: str
 
 
 class UserCreate(UserBase):
-    password: str
+    pass
 
 
 class UserRead(UserBase):
