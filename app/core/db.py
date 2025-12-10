@@ -1,47 +1,36 @@
-from datetime import datetime
 from typing import AsyncGenerator
 
-from sqlalchemy import func
+from anyio.functools import lru_cache
 from sqlalchemy.ext.asyncio import (
     AsyncSession,
     async_sessionmaker,
     create_async_engine,
 )
-from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
-from app.core.settings import settings
-
-engine = create_async_engine(
-    str(settings.DATABASE_URL),
-    pool_size=settings.DB_POOL_SIZE,
-    max_overflow=settings.DB_MAX_OVERFLOW,
-)
-
-AsyncSessionFactory = async_sessionmaker(
-    bind=engine,
-    autoflush=False,
-    expire_on_commit=False,
-)
+from app.core.settings import get_settings
 
 
-class Base(DeclarativeBase):
-    """Base class for all models."""
+@lru_cache
+def get_session_factory() -> async_sessionmaker[AsyncSession]:
+    """Get a session factory."""
+    settings = get_settings()
 
-    pass
+    engine = create_async_engine(
+        str(settings.DATABASE_URL),
+        pool_size=settings.DB_POOL_SIZE,
+        max_overflow=settings.DB_MAX_OVERFLOW,
+    )
 
-
-class BaseModel(Base):
-    """Abstract base model with common fields."""
-
-    __abstract__ = True
-
-    id: Mapped[int] = mapped_column(primary_key=True)
-    created_at: Mapped[datetime] = mapped_column(
-        server_default=func.now(),
+    return async_sessionmaker(
+        bind=engine,
+        autoflush=False,
+        expire_on_commit=False,
     )
 
 
 async def get_session() -> AsyncGenerator[AsyncSession, None]:
     """Dependency to get a database session."""
-    async with AsyncSessionFactory() as session:
+    session_factory = get_session_factory()
+
+    async with session_factory() as session:
         yield session

@@ -5,8 +5,6 @@ services:
       POSTGRES_DB: app_db
       POSTGRES_USER: app
       POSTGRES_PASSWORD: app
-    ports:
-        - "5432:5432" # TODO: Remove in production, for local development only
 
   migrations:
     build: .

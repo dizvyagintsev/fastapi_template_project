@@ -12,7 +12,7 @@ migrate-autogenerate: ## Autogenerate a new migration file. Use: make migrate-au
 	  migrations alembic revision --autogenerate -m "$(m)"
 
 install: ## Install dependencies
-	uv sync --system-site-packages requirements.txt
+	uv sync --all-extras --frozen
 
 format: ## Format the code
 	uv run ruff format .

@@ -8,7 +8,7 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 
 from alembic import context
 
-from app.core.db import Base
+from app.repositories.base import Base
 from app.repositories.users.models import User  # noqa: F401
 
 # this is the Alembic Config object, which provides
@@ -32,7 +32,6 @@ if not url:
 config.set_main_option("sqlalchemy.url", url)
 
 target_metadata = Base.metadata
-print("TABLES:", list(Base.metadata.tables.keys()))
 
 # other values from the config, defined by the needs of env.py,
 # can be acquired:

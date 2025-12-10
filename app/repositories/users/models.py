@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Mapped
 
-from app.core.db import BaseModel
+from app.repositories.base import BaseModel
 
 
 class User(BaseModel):

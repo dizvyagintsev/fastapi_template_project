@@ -1,8 +1,3 @@
-import os
-
-# Set a dummy DATABASE_URL to satisfy settings validation during test collection.
-os.environ["DATABASE_URL"] = "postgresql+asyncpg://test:test@localhost/testdb"
-
 import pytest
 from unittest.mock import AsyncMock
 
@@ -32,7 +27,8 @@ class TestUsersService:
         """Test getting a user that exists."""
         user_id = 1
         expected_user = user_schemas.UserRead(
-            id=user_id, name="Denis",
+            id=user_id,
+            name="Denis",
         )
         mock_users_repo.get_user_by_id.return_value = expected_user
 
@@ -61,7 +57,8 @@ class TestUsersService:
             name="Denis",
         )
         created_user = user_schemas.UserRead(
-            id=1, name="Denis",
+            id=1,
+            name="Denis",
         )
         mock_users_repo.add_user.return_value = created_user
 
