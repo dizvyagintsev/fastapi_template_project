@@ -28,6 +28,7 @@ async def client(mock_users_service: AsyncMock) -> AsyncClient:
     app.dependency_overrides.clear()
 
 
+@pytest.mark.asyncio
 class TestUsersRouter:
     """Test suite for the users router."""
 
